@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>CPI AI Governance Dashboard</title>
+
+<style>
+body {font-family: Arial; background:#f5f7fb; margin:20px;}
+h1 {color:#003087;}
+
+.dashboard {
+  display:flex; gap:15px; margin-bottom:20px;
+}
+
+.card {
+  background:white; padding:10px; border-radius:6px;
+  width:160px; text-align:center;
+  box-shadow:0 0 6px rgba(0,0,0,0.05);
+}
+
+.card h3 {margin:5px 0;}
+.section {margin-bottom:20px; background:white; padding:15px; border-radius:6px;}
+
+.item {border:1px solid #ddd; padding:10px; margin-bottom:8px; border-radius:5px;}
+
+.pill {padding:3px 8px; border-radius:10px; font-size:11px; margin-right:5px;}
+.mandatory {background:#ffdede;}
+.high {background:#ffe6cc;}
+
+button {margin-top:5px; padding:3px 6px;}
+
+.progress-bar {
+  height:20px;
+  background:#ddd;
+  border-radius:10px;
+  overflow:hidden;
+  margin-top:10px;
+}
+.progress {
+  height:100%;
+  background:#003087;
+  width:0%;
+}
+</style>
+
+<script>
+let items = [
+  {id:"1", risk:"high"},
+  {id:"2", risk:"high"},
+  {id:"3", risk:"high"},
+  {id:"4", risk:"high"},
+  {id:"5", risk:"high"}
+];
+
+let state = {};
+
+function setStatus(id, status) {
+  state[id] = status;
+  document.getElementById("status-"+id).innerText = status;
+
+  let rag = "🔴";
+  if(status=="Complete") rag="🟢";
+  else if(status=="In Progress") rag="🟠";
+
+  document.getElementById("rag-"+id).innerText = rag;
+
+  updateDashboard();
+}
+
+function updateDashboard() {
+  let total = items.length;
+  let complete = 0;
+  let highRiskGaps = 0;
+
+  items.forEach(i => {
+    if(state[i.id]=="Complete") complete++;
+    if(i.risk=="high" && state[i.id]!="Complete") highRiskGaps++;
+  });
+
+  let percent = Math.round((complete/total)*100);
+
+  document.getElementById("total").innerText = total;
+  document.getElementById("complete").innerText = complete;
+  document.getElementById("percent").innerText = percent + "%";
+  document.getElementById("gaps").innerText = highRiskGaps;
+
+  document.getElementById("progress").style.width = percent + "%";
+}
+</script>
+
+</head>
+
+<body>
+
+<h1>CPI AI Governance Dashboard (NHS Cancer Diagnostics)</h1>
+
+<!-- DASHBOARD -->
+<div class="dashboard">
+
+  <div class="card">
